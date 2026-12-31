@@ -161,7 +161,7 @@ The keystore and `keystore.properties` are git‑ignored — never commit them.
 | **Unit tests** | `./gradlew :app:testDebugUnitTest` | Pure logic: `WifiScanner` (security labels, RSSI levels, merge/sort), `ConnectivityVerifier` (204 → OK, 3xx → portal URL, failures, fallback, unreachable), `cleanSsid`, `TileState`. |
 | **Coverage** | `./gradlew :app:jacocoTestReport :app:jacocoTestCoverageVerification` | JaCoCo report in `app/build/reports/jacoco/jacocoTestReport/`; enforces a **90 % line minimum** per logic class (part of `check`). |
 | **Release** | `./gradlew :app:assembleRelease` | Release APK; signed with the release key when `keystore.properties` or CI secrets are present. |
-| **CI** | [`.github/workflows/android.yml`](.github/workflows/android.yml) | On every push/PR: tests + coverage gate, coverage artifact, release APK artifact. On `v*` tags: publishes a GitHub Release with `app-release.apk`. |
+| **CI** | [`.github/workflows/android.yml`](.github/workflows/android.yml) | Runs only for release tags (`v*`): tests + coverage gate, coverage artifact, release APK artifact, and publishes a GitHub Release with `app-release.apk`. |
 
 Release signing secrets: `RELEASE_KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 
