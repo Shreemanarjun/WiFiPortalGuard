@@ -1,8 +1,14 @@
 build/
+app/build/
+.gradle/
+local.properties
 *.apk
-*.keystore
+*.aab
 *.idsig
+*.keystore
+keystore.properties
 .DS_Store
 .idea/
 *.iml
-local.properties
+captures/
+.kotlin/

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WiFi Portal Guard</string>
+
+    <!-- Main screen -->
+    <string name="title_wifi">Wi-Fi</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_not_connected">Not connected</string>
+    <string name="status_wifi_off">Wi-Fi is off</string>
+    <string name="status_internet_ok">Internet OK ✓</string>
+    <string name="status_checking">Checking internet…</string>
+    <string name="status_sign_in">Sign-in required</string>
+    <string name="status_no_internet">Connected – no internet</string>
+    <string name="status_tap_verify">Tap VERIFY to test internet</string>
+    <string name="status_tap_to_connect">Tap a network to connect</string>
+    <string name="btn_verify">VERIFY</string>
+    <string name="btn_guard_on">GUARD ✓</string>
+    <string name="btn_guard_off">GUARD OFF</string>
+    <string name="btn_saved">SAVED</string>
+    <string name="guard_needs_adb">Portal guard needs the ADB permission (see README)</string>
+    <string name="guard_on_toast">Portal guard applied ✓</string>
+    <string name="networks_title">Networks</string>
+    <string name="scanning">Scanning…</string>
+    <string name="no_networks">No networks found</string>
+    <string name="wifi_off_hint">Turn Wi-Fi on to see networks</string>
+    <string name="perm_needed">Allow nearby Wi-Fi + location to scan</string>
+    <string name="network_meta_connected">%1$s • Connected</string>
+    <string name="unknown_network">Wi-Fi network</string>
+    <string name="hidden_add">+ Add hidden network</string>
+
+    <!-- Connect screen -->
+    <string name="conn_meta_secured">%1$s • secured</string>
+    <string name="conn_meta_open">%1$s • open</string>
+    <string name="manual_title">Hidden network</string>
+    <string name="manual_meta">WPA2 • hidden</string>
+    <string name="hint_ssid">Network name (SSID)</string>
+    <string name="enter_hidden_details">Enter network name and password</string>
+    <string name="enter_ssid_first">Enter the network name first</string>
+    <string name="hint_password">Password</string>
+    <string name="show_password">SHOW</string>
+    <string name="hide_password">HIDE</string>
+    <string name="btn_connect">CONNECT</string>
+    <string name="btn_cancel">CANCEL</string>
+    <string name="btn_done">DONE</string>
+    <string name="btn_forget">FORGET</string>
+    <string name="btn_verify_small">VERIFY</string>
+    <string name="btn_sign_in_phone">SIGN IN ON PHONE</string>
+    <string name="enter_password">Enter password to connect</string>
+    <string name="open_network_hint">Open network – tap Connect</string>
+    <string name="connecting_full">Connecting…\nIf a Wi-Fi prompt appears, tap Allow</string>
+    <string name="connecting_wait">Connecting…\nWaiting for the watch to scan – turning the screen off and on speeds it up</string>
+    <string name="password_too_short">Password must be 8–63 characters</string>
+    <string name="wrong_password">Wrong password – check it and try again</string>
+    <string name="unsupported_security">This network type isn\'t supported</string>
+    <string name="connect_timeout">Not connected yet. Check the password and tap CONNECT to retry.</string>
+    <string name="connected_checking">Connected ✓ Checking internet…</string>
+    <string name="connected_ok">Connected ✓ Internet OK</string>
+    <string name="connected_portal">Connected • Sign-in required</string>
+    <string name="connected_no_internet">Connected • No internet</string>
+    <string name="portal_hint">Sign-in page:\n%1$s\nFinish sign-in, then tap VERIFY</string>
+    <string name="portal_hint_short">Complete sign-in on your phone, then tap VERIFY</string>
+    <string name="opening_on_phone">Opening sign-in page on your phone…</string>
+    <string name="phone_unreachable">Could not reach your phone</string>
+    <string name="forgotten">Removed. Enter password to reconnect.</string>
+    <string name="saved_network_stays">Saved network on the watch – it stays connected</string>
+    <string name="not_connected_now">Not connected any more</string>
+    <string name="permission_missing">Allow nearby Wi-Fi and location permission first</string>
+    <string name="perm_granted">Permissions granted – tap Connect</string>
+    <string name="suggestion_disallowed">Wi-Fi suggestions are blocked for this app</string>
+    <string name="suggestion_add_failed">Could not save network (code %1$d)</string>
+    <string name="wifi_off">Wi-Fi is off – turn it on first</string>
+
+    <!-- Saved networks -->
+    <string name="saved_title">Saved networks</string>
+    <string name="saved_empty">No saved networks yet.\nConnect to a network and it will appear here.</string>
+
+    <!-- Notification -->
+    <string name="notif_channel">Wi-Fi status</string>
+    <string name="notif_title">Wi-Fi needs attention</string>
+    <string name="notif_portal">Tap to finish signing in to %1$s</string>
+    <string name="notif_no_internet">%1$s is connected but has no internet</string>
+
+    <!-- Tile -->
+    <string name="tile_open">Tap to open Portal Guard</string>
+    <string name="tile_internet_ok">Internet OK ✓</string>
+    <string name="tile_sign_in">Sign-in required</string>
+    <string name="tile_no_internet">No internet</string>
+    <string name="tile_tap">Tap to verify</string>
+</resources>
