@@ -2,7 +2,7 @@
 
 [![Android CI](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml/badge.svg)](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml)
 
-**Website:** [wifiportalguard.netlify.app](https://wifiportalguard.netlify.app) — download the APK, screenshots
+**Website:** [wifiportalguard.shreeman.dev](https://wifiportalguard.shreeman.dev) — download the APK, screenshots
 and the illustrated first-time install guide on one page.
 
 A standalone Wear OS app that makes captive-portal Wi-Fi networks (such as Wifi Dabba) usable on a
@@ -200,13 +200,12 @@ app/src/main/java/dev/shreeman/wifiportalguard/
 app/src/main/res/                                    layouts, drawables, strings, network security config
 app/src/test/java/...                                JUnit tests for the pure logic
 docs/                                                screenshots used in this README and the website
-web/                                                 Netlify landing page (index.html, style.css, assets/)
-netlify.toml                                         Netlify config: publish = "web"
+web/                                                 static landing page (index.html, style.css, assets/)
 install.sh                                           one-command install: build, install, grant, launch
 ```
 
-Website: the static page lives in `web/` and is deployed to Netlify — `netlify deploy --prod --dir=web`
-(or connect the repo to Netlify, which reads `netlify.toml`).
+Website: the static page lives in `web/` and is deployed with Dokploy Website: the static page lives in `web/` and is deployed with Dokploy (Static build type,
+build path `web`, container port 80, Let's Encrypt certificate) at https://wifiportalguard.shreeman.dev.
 
 ## License
 

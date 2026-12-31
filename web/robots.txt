@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wifiportalguard.netlify.app/sitemap.xml
+Sitemap: https://wifiportalguard.shreeman.dev/sitemap.xml
