@@ -1,6 +1,8 @@
 # WiFi Portal Guard
 
 [![Android CI](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml/badge.svg)](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml)
+[![Website](https://img.shields.io/badge/website-wifiportalguard.shreeman.dev-7ce0a3?logo=googlechrome&logoColor=white)](https://wifiportalguard.shreeman.dev)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Website:** [wifiportalguard.shreeman.dev](https://wifiportalguard.shreeman.dev) — download the APK, screenshots
 and the illustrated first-time install guide on one page.
@@ -98,6 +100,9 @@ adb -s <serial> shell pm grant dev.shreeman.wifiportalguard android.permission.A
 adb -s <serial> shell pm grant dev.shreeman.wifiportalguard android.permission.POST_NOTIFICATIONS
 adb -s <serial> shell am start -n dev.shreeman.wifiportalguard/.MainActivity
 ```
+
+**Option C — from the website**: open **[wifiportalguard.shreeman.dev](https://wifiportalguard.shreeman.dev)**,
+tap **Download APK** (always the latest release) and follow the same install/grant commands as Option B.
 
 The runtime permissions are also asked on first launch — tap Allow for each:
 
