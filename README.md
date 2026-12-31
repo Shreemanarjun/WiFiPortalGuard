@@ -1,149 +1,203 @@
-# WiFi Fix for Wear OS
+# WiFi Portal Guard
 
-A small standalone Wear OS app that makes captive-portal Wi-Fi networks (such as
-Wifi Dabba) usable on a watch. It keeps the watch from blacklisting those
-networks, lists nearby Wi-Fi networks, connects to one with a password, and
-verifies the internet connection.
+[![Android CI](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml/badge.svg)](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml)
+
+A standalone Wear OS app that makes captive-portal Wi-Fi networks (such as Wifi Dabba) usable on a
+watch. It keeps Wear OS from blacklisting those networks, lists nearby Wi-Fi networks, connects to
+one with a password, verifies the internet and helps you sign in to the portal from your phone.
+
+<p>
+  <img src="docs/main.png" width="180" alt="Main screen" />
+  <img src="docs/networks.png" width="180" alt="Network list" />
+  <img src="docs/connect.png" width="180" alt="Connect screen" />
+  <img src="docs/connected.png" width="180" alt="Connected and verified" />
+</p>
 
 ## Why
 
-Wear OS ships with `captive_portal_mode=2` (AVOID). When a watch joins a network
-that wants a browser sign-in (mobile number + OTP portals like Wifi Dabba), Wear
-OS disconnects and permanently blacklists the saved network:
+Wear OS ships with `captive_portal_mode=2` (AVOID). When a watch joins a network that wants a
+browser sign-in (mobile number + OTP portals like Wifi Dabba), Wear OS disconnects and permanently
+blacklists the saved network:
 
 ```
 NetworkSelectionStatus NETWORK_SELECTION_PERMANENTLY_DISABLED
 mNetworkSelectionDisableReason NETWORK_SELECTION_DISABLED_NO_INTERNET_PERMANENT
 ```
 
-The network stays saved, but tapping it in Settings does nothing and auto-join
-never retries it — so the watch "cannot connect" to it anymore.
+The network stays saved, but tapping it in Settings does nothing and auto-join never retries it.
+WiFi Portal Guard sets `captive_portal_mode=0` / `network_avoid_bad_wifi=0` and keeps it that way.
 
 ## Features
 
-- **Portal guard** — sets `captive_portal_mode=0` (and `network_avoid_bad_wifi=0`)
-  so Wear OS stops avoiding captive-portal networks. Re-applied when the app
-  opens, on boot, every 15 minutes (alarm + persisted JobScheduler job), and
-  with one tap on **GUARD**.
-- **Network list** — scans Wi-Fi and lists nearby networks with signal bars,
-  security type and a lock icon. The connected network is highlighted.
-- **Connect with password** — tap a network, enter the password (SHOW/HIDE), and
-  the app hands a Wi-Fi network suggestion to the system. The first time, Android
-  shows an "Allow suggested Wi-Fi networks?" dialog; tap **ALLOW**. After that
-  the app's suggestions are approved and connections happen automatically.
-  (Network suggestions are the only way a normal Android 10+ app is allowed to
-  connect to a password-protected network.)
-- **Verify** — after connecting, the app probes
-  `connectivitycheck.gstatic.com/generate_204` itself and reports
-  **Internet OK**, **Sign-in required** (captive portal detected, shows the
-  portal URL) or **No internet**. Re-check any time with **VERIFY**.
-- **Forget** — removes the app's suggestion for a network.
-- **Standalone** — no phone or cloud required.
-
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center"><img src="docs/main.png" width="200" alt="Main screen: connected, internet OK, portal guard on" /><br /><sub>Main screen</sub></td>
-    <td align="center"><img src="docs/networks.png" width="200" alt="Scanned network list with signal bars and lock icons" /><br /><sub>Network list</sub></td>
-    <td align="center"><img src="docs/connect.png" width="200" alt="Connect screen with password field" /><br /><sub>Connect</sub></td>
-    <td align="center"><img src="docs/connected.png" width="200" alt="Connected and verified screen" /><br /><sub>Connected &amp; verified</sub></td>
-  </tr>
-</table>
+- **Portal guard** — applies the fix on launch, on direct boot, hourly as a backup, and **instantly**
+  whenever anything touches the portal settings (`ContentObserver`). `GUARD ✓` on the main card shows
+  it is active.
+- **Network list** — scans Wi-Fi and lists nearby networks with signal bars, security type and a
+  lock icon; the connected network is highlighted.
+- **Connect with password** — tap a network, enter the password (SHOW/HIDE), and the app hands a
+  Wi-Fi network suggestion to the system. Android asks once to allow WiFi Portal Guard; after that
+  connections happen automatically. Supports Open, WPA2, WPA3, WPA2/WPA3 and OWE networks.
+- **Hidden networks** — "+ Add hidden network" at the end of the list: type the SSID and password.
+- **Verify** — the app probes `connectivitycheck.gstatic.com/generate_204` itself and reports
+  **Internet OK**, **Sign-in required** (portal detected) or **No internet**. Re-check with VERIFY.
+- **Sign in on phone** — when a sign-in portal is detected, **SIGN IN ON PHONE** opens the portal page
+  in the paired phone's browser, then tap VERIFY.
+- **Wrong password feedback** — authentication failures are caught from the supplicant state and
+  reported as "Wrong password" instead of waiting for the timeout.
+- **Saved networks** — the SAVED screen lists the networks this app saved; FORGET removes one.
+- **Notifications** — a notification appears when the connected network needs portal sign-in or has
+  no internet (checked hourly in the background and whenever the app verifies).
+- **Wear OS tile** — shows the connection and internet state at a glance; tapping opens the app.
+- **Standalone** — no phone app or cloud required.
 
 ## Requirements
 
 - Wear OS 3+ (Android 11+). Tested on Wear OS 4 (Android 14), OPPO Watch.
-- ADB access to the watch.
-- `WRITE_SECURE_SETTINGS` is a protected system permission and must be granted
-  once from a computer over ADB (the install script does it).
-- Nearby Wi-Fi devices + Location runtime permissions (asked on first launch;
-  needed to scan Wi-Fi and read the connected SSID). The install script grants
-  them too.
-- To build: JDK 17 and Android SDK (platform `android-35`, build-tools 35+).
+- For a released APK: ADB access to the watch (USB charging cradle or wireless debugging).
+- `WRITE_SECURE_SETTINGS` is a protected permission granted once from a computer over ADB
+  (see the install steps). Without it the app still scans and connects; the GUARD chip shows
+  `GUARD OFF` and can be fixed with the ADB command below.
+- For building from source: JDK 17 and the Android SDK (the Gradle wrapper downloads the rest).
 
-## Install
+## Install (first time)
 
-### One command
+### 1. Prepare the watch
+
+1. On the watch: **Settings → About watch →** tap **Build number** 7 times until developer mode is on.
+2. **Settings → Developer options →** enable **ADB debugging**. For a cable-free install also enable
+   **Wireless debugging** (and remember the IP:port and pairing code it shows).
+3. Connect the watch to your computer:
+   - **USB cradle:** put the watch on its charger and plug it into the computer; or
+   - **Wireless:** on the watch open **Wireless debugging → Pair new device**, then run
+     `adb pair <ip>:<pair-port>` and `adb connect <ip>:<debug-port>`.
+4. `adb devices` should list the watch (e.g. `H631105000001E1M000799`).
+
+### 2. Install the app
+
+**Option A — one command from source** (builds a release APK and installs it with all permissions):
 
 ```sh
-./install.sh <serial>
+git clone https://github.com/Shreemanarjun/WiFiPortalGuard.git
+cd WiFiPortalGuard
+./install.sh <serial>        # serial is optional when one device is attached
 ```
 
-`<serial>` is optional when only one device is attached (`adb devices` lists
-it). The script builds the APK if needed, installs it, grants all required
-permissions and opens the app on the watch.
+**Option B — use the prebuilt APK from Releases**:
 
-### Manual
+1. Download `app-release.apk` from the [latest release](https://github.com/Shreemanarjun/WiFiPortalGuard/releases/latest).
+2. Install it and grant the permissions:
 
 ```sh
-./build.sh
-adb -s <serial> install -r WifiFix.apk
-adb -s <serial> shell pm grant com.wififix.watch android.permission.WRITE_SECURE_SETTINGS
-adb -s <serial> shell pm grant com.wififix.watch android.permission.NEARBY_WIFI_DEVICES
-adb -s <serial> shell pm grant com.wififix.watch android.permission.ACCESS_FINE_LOCATION
-adb -s <serial> shell am start -n com.wififix.watch/.MainActivity
+adb -s <serial> install -r app-release.apk
+adb -s <serial> shell pm grant dev.shreeman.wifiportalguard android.permission.WRITE_SECURE_SETTINGS
+adb -s <serial> shell pm grant dev.shreeman.wifiportalguard android.permission.NEARBY_WIFI_DEVICES
+adb -s <serial> shell pm grant dev.shreeman.wifiportalguard android.permission.ACCESS_FINE_LOCATION
+adb -s <serial> shell pm grant dev.shreeman.wifiportalguard android.permission.POST_NOTIFICATIONS
+adb -s <serial> shell am start -n dev.shreeman.wifiportalguard/.MainActivity
 ```
 
-`install.sh` accepts the serial as its first argument or via the
-`ANDROID_SERIAL` environment variable.
+The runtime permissions are also asked on first launch — tap Allow for each:
 
-### Use
+<table>
+  <tr>
+    <td><img src="docs/applist.png" width="170" alt="App list with WiFi Portal Guard icon" /><br /><sub>Open from the app list</sub></td>
+    <td><img src="docs/perm_location.png" width="170" alt="Location permission" /><br /><sub>Allow location</sub></td>
+    <td><img src="docs/perm_nearby.png" width="170" alt="Nearby devices permission" /><br /><sub>Allow nearby devices</sub></td>
+    <td><img src="docs/perm_notifications.png" width="170" alt="Notification permission" /><br /><sub>Allow notifications</sub></td>
+  </tr>
+</table>
 
-1. Open **WiFi Fix** from the watch app list.
-2. Tap a network, type the password and tap **CONNECT** (or the keyboard's ✓).
-3. The first time, Android shows **Allow suggested Wi-Fi networks?** — tap
-   **ALLOW**. This is remembered for the app.
-4. The app waits for the watch to scan and join the network, then verifies the
-   internet and shows **Connected ✓ Internet OK**.
+### 3. Connect to Wi-Fi
 
-### Notes
+| Step | What to do | Screenshot |
+| --- | --- | --- |
+| 1 | Open **WiFi Portal Guard** from the app list. Without a connection the card shows **Not connected** and the scan list below. | <img src="docs/not_connected.png" width="150" alt="Not connected" /> |
+| 2 | Tap your network in the list (scroll for more, or **+ Add hidden network** at the bottom). | <img src="docs/networks.png" width="150" alt="Network list" /> |
+| 3 | Type the password (SHOW reveals it) and confirm with the keyboard's ✓ or **CONNECT**. | <img src="docs/connect_password.png" width="150" alt="Password entry" /> |
+| 4 | The first time, Android asks **Allow suggested Wi-Fi networks?** — tap **ALLOW**. This is remembered for the app. | <img src="docs/allow_suggestions.png" width="150" alt="Allow suggested Wi-Fi networks" /> |
+| 5 | Wear OS scans for networks on its own schedule; this can take up to ~2 minutes. Turning the screen off and on, or toggling Wi-Fi, forces an earlier scan. | <img src="docs/connecting.png" width="150" alt="Connecting" /> |
+| 6 | When joined, the app verifies the internet: **Connected ✓ Internet OK** (or **Sign-in required** with **SIGN IN ON PHONE**). | <img src="docs/connected.png" width="150" alt="Connected and verified" /> |
+| 7 | **DONE** returns to the main screen; the connected network is highlighted. | <img src="docs/main.png" width="150" alt="Main screen connected" /> |
 
-- After a suggestion is added, Wear OS joins it on its next connectivity scan.
-  When the watch has been disconnected for a while that scan can be up to
-  ~2 minutes away, so the connect screen waits up to 3 minutes. You can leave
-  the screen; the watch still joins in the background and a **FORGET** /
-  **VERIFY** is available from the network's screen.
-- Captive-portal networks need a web sign-in (for example mobile number + OTP).
-  Wear OS has no browser, so the app keeps the watch connected and reports
-  **Sign-in required** with the portal URL when the network is still behind a
-  sign-in page. Complete the sign-in the way you normally do, then tap
-  **VERIFY**.
-- **GUARD ✓** on the main card means the portal fix is active. Without the ADB
-  permission it shows **GUARD OFF**.
-- On dual-chip watches Wear OS may reset `captive_portal_mode` after deep sleep;
-  the guard re-applies on boot and every 15 minutes.
-- Networks saved by the watch's companion phone sync (the phone Wear OS app)
-  cannot be removed by this app; **FORGET** only removes suggestions this app
-  created. If a saved network is enabled and in range, Wear OS may prefer it
-  over a suggestion.
+### 4. Extras
+
+<table>
+  <tr>
+    <td><img src="docs/saved.png" width="170" alt="Saved networks" /><br /><sub><b>SAVED</b> lists networks this app saved; <b>FORGET</b> removes one</sub></td>
+    <td><img src="docs/hidden.png" width="170" alt="Hidden network" /><br /><sub><b>+ Add hidden network</b> for SSIDs that do not broadcast</sub></td>
+  </tr>
+</table>
+
+A Wear OS tile with the current Wi-Fi state is included — add it from the watch's tile carousel.
+
+## Notes
+
+- **Portal sign-in:** captive-portal networks need a web sign-in (for example mobile number + OTP).
+  Wear OS has no browser, so the app keeps the watch connected and detects the portal. **SIGN IN ON
+  PHONE** opens the portal page in the paired phone's browser; finish there and tap **VERIFY**.
+- **Scan timing:** after a suggestion is added, Wear OS joins it on its next connectivity scan
+  (up to ~2 minutes when the watch has been disconnected for a while). The connect screen waits up
+  to 3 minutes; leaving the screen is fine, the watch joins in the background.
+- **Guard state:** `GUARD ✓` means `captive_portal_mode=0` is active. `GUARD OFF` appears when the
+  ADB permission is missing — run the `pm grant ... WRITE_SECURE_SETTINGS` command and reopen the app.
+- **Saved vs suggested networks:** networks saved by the phone's companion sync cannot be removed by
+  this app; FORGET only removes suggestions this app created.
 
 ## Build
 
-`./build.sh` compiles resources and Java directly with `aapt2`, `javac`, `d8`,
-`zipalign` and signs a debug APK (`WifiFix.apk`). Gradle is not required. Set
-`ANDROID_HOME` if the Android SDK is not in the default location.
+```sh
+./gradlew :app:assembleRelease      # APK: app/build/outputs/apk/release/app-release.apk
+./gradlew :app:assembleDebug
+```
+
+The release build is signed with `release.keystore` when `keystore.properties` (storeFile,
+storePassword, keyAlias, keyPassword) is present; otherwise it falls back to the debug key.
+See `keystore.properties` fields in `app/build.gradle`.
+
+## Tests, coverage & CI
+
+```sh
+./gradlew :app:testDebugUnitTest :app:jacocoTestReport :app:jacocoTestCoverageVerification
+```
+
+- Unit tests cover the pure logic: `WifiScanner` (security labels, RSSI levels, merging/sorting),
+  `ConnectivityVerifier` (204 → OK, 3xx → portal with URL, failures, fallback, unreachable),
+  `cleanSsid` and `TileState`.
+- JaCoCo generates an HTML/XML report in `app/build/reports/jacoco/jacocoTestReport/` and the
+  `jacocoTestCoverageVerification` task enforces a **90% line coverage minimum** per logic class
+  (part of `check`).
+- GitHub Actions (`.github/workflows/android.yml`) runs tests + coverage verification on every push
+  and PR, builds the release APK and — for pushes of tags like `v1.1.0` — publishes a GitHub Release
+  with the APK attached. For a release signed with the project key, add the repository secrets
+  `RELEASE_KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 
 ## Project layout
 
 ```
-AndroidManifest.xml
-build.sh                 build APK with SDK tools (no Gradle)
-install.sh               install + grant permissions + launch
-src/com/wififix/watch/
-  MainActivity.java      status card, portal guard, network list
-  ConnectActivity.java   password entry, connect, verify, forget
-  WifiScanner.java       scan results -> deduplicated, sorted networks
-  WifiConnector.java     active SSID + Wi-Fi network suggestions
-  ConnectivityVerifier.java  HTTP probe: OK / portal / no internet
-  Fixer.java             captive_portal_mode=0 logic
-  Scheduler.java         15 min alarm + persisted periodic job
-  BootReceiver.java      re-apply on boot / app update
-  AlarmReceiver.java     periodic re-apply
-  PeriodicJobService.java  periodic re-apply (JobScheduler backup)
-  SignalView.java        signal bars icon
-res/                     layouts, drawables, strings, colors
-docs/                    app screenshots used in this README
+settings.gradle / build.gradle / gradle.properties   Gradle root (AGP 8.13, Kotlin 2.0)
+app/build.gradle                                     App module, signing, JaCoCo, dependencies
+app/src/main/AndroidManifest.xml
+app/src/main/java/dev/shreeman/wifiportalguard/
+  MainActivity.kt           status card, portal guard, network list, SAVED, hidden network footer
+  ConnectActivity.kt        password entry, connect, wrong password detection, verify, sign in on phone
+  SavedNetworksActivity.kt  saved suggestions with FORGET
+  WifiScanner.kt            scan results -> deduplicated, sorted networks; security labels
+  WifiConnector.kt          active SSID, suggestions (connect/forget/saved)
+  ConnectivityVerifier.kt   HTTP probe: OK / portal / no internet
+  Fixer.kt                  captive_portal_mode=0 + ContentObserver instant guard
+  Scheduler.kt              hourly backup alarm + persisted JobScheduler job
+  BootReceiver.kt           direct boot / boot / app update re-apply
+  PeriodicJobService.kt     hourly backup + internet check + notification
+  Notifier.kt               "Wi-Fi needs attention" notification
+  PortalGuardTileService.kt Wear OS tile
+  Integrations.kt           open portal on phone (RemoteActivityHelper) + tile refresh
+  TileState.kt              tile state mapping
+  SignalView.kt             signal bars icon
+  PortalGuardApp.kt         Application: starts the guard observer
+app/src/main/res/                                    layouts, drawables, strings, network security config
+app/src/test/java/...                                JUnit tests for the pure logic
+docs/                                                screenshots used in this README
+install.sh                                           one-command install: build, install, grant, launch
 ```
 
 ## License
