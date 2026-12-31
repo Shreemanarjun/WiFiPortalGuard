@@ -204,8 +204,8 @@ web/                                                 static landing page (index.
 install.sh                                           one-command install: build, install, grant, launch
 ```
 
-Website: the static page lives in `web/` and is deployed with Dokploy Website: the static page lives in `web/` and is deployed with Dokploy (Static build type,
-build path `web`, container port 80, Let's Encrypt certificate) at https://wifiportalguard.shreeman.dev.
+Website: the static page lives in `web/` and is deployed with Dokploy (Static build type, build path `web`,
+container port 80, Let's Encrypt certificate) at https://wifiportalguard.shreeman.dev.
 
 ## License
 
