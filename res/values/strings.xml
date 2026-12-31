@@ -40,9 +40,10 @@
     <string name="enter_password">Enter password to connect</string>
     <string name="open_network_hint">Open network – tap Connect</string>
     <string name="connecting_full">Connecting…\nIf a Wi-Fi prompt appears, tap Allow</string>
+    <string name="connecting_wait">Connecting…\nWaiting for the watch to scan – can take up to 2 min</string>
     <string name="password_too_short">Password must be 8–63 characters</string>
     <string name="unsupported_security">This network type isn\'t supported</string>
-    <string name="connect_failed">Not connected. Approve the Wi-Fi prompt or check the password.</string>
+    <string name="connect_timeout">Not connected yet. Check the password and tap CONNECT to retry.</string>
     <string name="connected_checking">Connected ✓ Checking internet…</string>
     <string name="connected_ok">Connected ✓ Internet OK</string>
     <string name="connected_portal">Connected • Sign-in required</string>

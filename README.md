@@ -28,10 +28,11 @@ never retries it — so the watch "cannot connect" to it anymore.
 - **Network list** — scans Wi-Fi and lists nearby networks with signal bars,
   security type and a lock icon. The connected network is highlighted.
 - **Connect with password** — tap a network, enter the password (SHOW/HIDE), and
-  the app hands a Wi-Fi network suggestion to the system. Android asks once for
-  permission to let WiFi Fix manage connections; after that connections happen
-  automatically. (Network suggestions are the only way a normal Android 10+ app
-  is allowed to connect to a password-protected network.)
+  the app hands a Wi-Fi network suggestion to the system. The first time, Android
+  shows an "Allow suggested Wi-Fi networks?" dialog; tap **ALLOW**. After that
+  the app's suggestions are approved and connections happen automatically.
+  (Network suggestions are the only way a normal Android 10+ app is allowed to
+  connect to a password-protected network.)
 - **Verify** — after connecting, the app probes
   `connectivitycheck.gstatic.com/generate_204` itself and reports
   **Internet OK**, **Sign-in required** (captive portal detected, shows the
@@ -79,21 +80,32 @@ adb -s <serial> shell am start -n com.wififix.watch/.MainActivity
 ### Use
 
 1. Open **WiFi Fix** from the watch app list.
-2. Tap a network, type the password and tap **CONNECT**.
-3. The first time, Android shows a notification asking to let WiFi Fix connect
-   to Wi-Fi networks — tap **Allow**.
-4. The app waits for the connection, then verifies the internet automatically.
+2. Tap a network, type the password and tap **CONNECT** (or the keyboard's ✓).
+3. The first time, Android shows **Allow suggested Wi-Fi networks?** — tap
+   **ALLOW**. This is remembered for the app.
+4. The app waits for the watch to scan and join the network, then verifies the
+   internet and shows **Connected ✓ Internet OK**.
 
 ### Notes
 
+- After a suggestion is added, Wear OS joins it on its next connectivity scan.
+  When the watch has been disconnected for a while that scan can be up to
+  ~2 minutes away, so the connect screen waits up to 3 minutes. You can leave
+  the screen; the watch still joins in the background and a **FORGET** /
+  **VERIFY** is available from the network's screen.
 - Captive-portal networks need a web sign-in (for example mobile number + OTP).
-  Wear OS has no browser, so the app keeps the watch connected and tells you
-  when a network is behind a sign-in page. Complete the sign-in the way you
-  normally do, then tap **VERIFY**.
-- `GUARD ✓` on the main card means the portal fix is active. Without the ADB
-  permission it shows `GUARD OFF`.
+  Wear OS has no browser, so the app keeps the watch connected and reports
+  **Sign-in required** with the portal URL when the network is still behind a
+  sign-in page. Complete the sign-in the way you normally do, then tap
+  **VERIFY**.
+- **GUARD ✓** on the main card means the portal fix is active. Without the ADB
+  permission it shows **GUARD OFF**.
 - On dual-chip watches Wear OS may reset `captive_portal_mode` after deep sleep;
   the guard re-applies on boot and every 15 minutes.
+- Networks saved by the watch's companion phone sync (the phone Wear OS app)
+  cannot be removed by this app; **FORGET** only removes suggestions this app
+  created. If a saved network is enabled and in range, Wear OS may prefer it
+  over a suggestion.
 
 ## Build
 
@@ -124,4 +136,4 @@ res/                     layouts, drawables, strings, colors
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT © 2026 Shreeman Arjun Sahu — see [LICENSE](LICENSE).

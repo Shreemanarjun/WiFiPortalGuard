@@ -30,8 +30,9 @@ public final class ConnectActivity extends Activity {
     private static final int COLOR_DANGER = 0xFFFF8A80;
     private static final int COLOR_IDLE = 0xFF94A39B;
 
-    private static final long CONNECT_TIMEOUT_MS = 30000L;
+    private static final long CONNECT_TIMEOUT_MS = 180000L;
     private static final long POLL_INTERVAL_MS = 800L;
+    private static final long SLOW_SCAN_HINT_MS = 8000L;
     private static final long FORGET_SETTLE_MS = 1500L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -53,6 +54,7 @@ public final class ConnectActivity extends Activity {
     private boolean verifying;
     private boolean destroyed;
     private long connectStartedAt;
+    private boolean slowHintShown;
 
     private final Runnable pollTask = new Runnable() {
         @Override
@@ -65,11 +67,15 @@ public final class ConnectActivity extends Activity {
                 enterConnectedState();
                 return;
             }
-            if (SystemClock.uptimeMillis() - connectStartedAt > CONNECT_TIMEOUT_MS) {
+            long elapsed = SystemClock.uptimeMillis() - connectStartedAt;
+            if (elapsed > CONNECT_TIMEOUT_MS) {
                 connecting = false;
-                WifiConnector.forget(ConnectActivity.this, ssid);
-                showInputState(getString(R.string.connect_failed), COLOR_DANGER);
+                showInputState(getString(R.string.connect_timeout), COLOR_WARNING);
                 return;
+            }
+            if (elapsed > SLOW_SCAN_HINT_MS && !slowHintShown) {
+                slowHintShown = true;
+                setStatus(getString(R.string.connecting_wait), COLOR_ACCENT);
             }
             handler.postDelayed(this, POLL_INTERVAL_MS);
         }
@@ -145,7 +151,13 @@ public final class ConnectActivity extends Activity {
         passwordView.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
             public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
-                if (actionId == EditorInfo.IME_ACTION_DONE) {
+                android.util.Log.d("WifiFix", "editor action=" + actionId + " event="
+                        + (event == null ? "null" : event.getKeyCode() + "/" + event.getAction())
+                        + " len=" + v.getText().length());
+                boolean enter = event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                        && event.getAction() == KeyEvent.ACTION_DOWN;
+                if (actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_GO
+                        || actionId == EditorInfo.IME_ACTION_SEND || enter) {
                     onPrimaryClicked();
                     return true;
                 }
@@ -248,6 +260,7 @@ public final class ConnectActivity extends Activity {
         connecting = true;
         connectedState = false;
         verifying = false;
+        slowHintShown = false;
         connectStartedAt = SystemClock.uptimeMillis();
         passwordView.setVisibility(View.GONE);
         showToggle.setVisibility(View.GONE);
