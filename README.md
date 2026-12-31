@@ -2,6 +2,9 @@
 
 [![Android CI](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml/badge.svg)](https://github.com/Shreemanarjun/WiFiPortalGuard/actions/workflows/android.yml)
 
+**Website:** [wifiportalguard.netlify.app](https://wifiportalguard.netlify.app) — download the APK, screenshots
+and the illustrated first-time install guide on one page.
+
 A standalone Wear OS app that makes captive-portal Wi-Fi networks (such as Wifi Dabba) usable on a
 watch. It keeps Wear OS from blacklisting those networks, lists nearby Wi-Fi networks, connects to
 one with a password, verifies the internet and helps you sign in to the portal from your phone.
@@ -196,9 +199,14 @@ app/src/main/java/dev/shreeman/wifiportalguard/
   PortalGuardApp.kt         Application: starts the guard observer
 app/src/main/res/                                    layouts, drawables, strings, network security config
 app/src/test/java/...                                JUnit tests for the pure logic
-docs/                                                screenshots used in this README
+docs/                                                screenshots used in this README and the website
+web/                                                 Netlify landing page (index.html, style.css, assets/)
+netlify.toml                                         Netlify config: publish = "web"
 install.sh                                           one-command install: build, install, grant, launch
 ```
+
+Website: the static page lives in `web/` and is deployed to Netlify — `netlify deploy --prod --dir=web`
+(or connect the repo to Netlify, which reads `netlify.toml`).
 
 ## License
 

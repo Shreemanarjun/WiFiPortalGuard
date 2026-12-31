@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WiFi Portal Guard — captive-portal Wi-Fi for Wear OS</title>
+  <meta name="description" content="WiFi Portal Guard is a free, open-source Wear OS app that makes captive-portal Wi-Fi like Wifi Dabba work on your watch: portal guard, network list, password connect, internet verification and sign-in on your phone." />
+  <meta name="theme-color" content="#060908" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WiFi Portal Guard — captive-portal Wi-Fi for Wear OS" />
+  <meta property="og:description" content="Connect your Wear OS watch to captive-portal Wi-Fi like Wifi Dabba without the watch blacklisting it." />
+  <meta property="og:image" content="https://wifiportalguard.netlify.app/assets/main.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <img src="favicon.svg" alt="" width="28" height="28" />
+    <span>WiFi Portal Guard</span>
+  </a>
+  <nav class="nav">
+    <a href="#features">Features</a>
+    <a href="#screens">Screens</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-gh" href="https://github.com/Shreemanarjun/WiFiPortalGuard" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <p class="eyebrow">Wear OS · free &amp; open source · no phone app needed</p>
+    <h1>Make captive‑portal Wi‑Fi work on your&nbsp;watch.</h1>
+    <p class="lede">
+      Wear OS blacklists networks that need a web sign‑in — like <b>Wifi Dabba</b> — and then refuses to
+      connect to them. <b>WiFi Portal Guard</b> fixes that permanently, lists Wi‑Fi networks, connects with a
+      password, verifies the internet and helps you finish the portal sign‑in from your phone.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Shreemanarjun/WiFiPortalGuard/releases/latest/download/app-release.apk" rel="noopener">
+        ⬇ Download APK
+      </a>
+      <a class="btn ghost" href="https://github.com/Shreemanarjun/WiFiPortalGuard" rel="noopener">
+        View source on GitHub
+      </a>
+    </div>
+    <p class="meta">v1.1.0 · MIT licence · signed APK · Android 11+ / Wear OS 3+</p>
+
+    <div class="watches hero-watches">
+      <figure>
+        <img class="watch" src="assets/main.png" width="466" height="466" alt="WiFi Portal Guard main screen: connected to Wifi Dabba, Internet OK" loading="eager" />
+        <figcaption>Connected ✓ Internet OK</figcaption>
+      </figure>
+      <figure>
+        <img class="watch" src="assets/networks.png" width="466" height="466" alt="Network list with signal bars and lock icons" loading="lazy" />
+        <figcaption>Network list</figcaption>
+      </figure>
+      <figure>
+        <img class="watch" src="assets/connect.png" width="466" height="466" alt="Connect screen with password field" loading="lazy" />
+        <figcaption>Connect with password</figcaption>
+      </figure>
+      <figure>
+        <img class="watch" src="assets/allow_suggestions.png" width="466" height="466" alt="Allow suggested Wi-Fi networks dialog" loading="lazy" />
+        <figcaption>One‑time Allow</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Everything your watch needs to stay online</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="ic">🛡</div>
+        <h3>Portal guard</h3>
+        <p>Sets <code>captive_portal_mode=0</code> and puts it back the instant Wear OS resets it — via a
+          settings observer, direct‑boot receiver and hourly backup. <code>GUARD ✓</code> shows it is active.</p>
+      </article>
+      <article class="card">
+        <div class="ic">📶</div>
+        <h3>Network list</h3>
+        <p>Scans Wi‑Fi and lists nearby networks with signal bars, security type and a lock icon. The connected
+          network is highlighted.</p>
+      </article>
+      <article class="card">
+        <div class="ic">🔑</div>
+        <h3>Connect with password</h3>
+        <p>Tap a network, type the password and confirm. Supports Open, WPA2, WPA3, WPA2/WPA3 and OWE networks
+          through Android’s network suggestions.</p>
+      </article>
+      <article class="card">
+        <div class="ic">🙈</div>
+        <h3>Hidden networks</h3>
+        <p>SSID not broadcast? <b>+ Add hidden network</b> at the end of the list lets you type the name and password.</p>
+      </article>
+      <article class="card">
+        <div class="ic">✅</div>
+        <h3>Verify the internet</h3>
+        <p>The app probes the network itself and reports <b>Internet OK</b>, <b>Sign‑in required</b> or
+          <b>No internet</b> — re‑check any time with VERIFY.</p>
+      </article>
+      <article class="card">
+        <div class="ic">📱</div>
+        <h3>Sign in on your phone</h3>
+        <p>When a portal is detected, <b>SIGN IN ON PHONE</b> opens the sign‑in page in your paired phone’s browser.
+          Finish there (mobile + OTP), then tap VERIFY.</p>
+      </article>
+      <article class="card">
+        <div class="ic">⚡</div>
+        <h3>Wrong password? Know fast</h3>
+        <p>Authentication failures are caught from the supplicant state and reported as “Wrong password” instead of
+          waiting for the timeout.</p>
+      </article>
+      <article class="card">
+        <div class="ic">🔔</div>
+        <h3>Notifications &amp; tile</h3>
+        <p>A notification warns when the connected network needs sign‑in or has no internet, and a Wear OS tile
+          shows the connection state at a glance.</p>
+      </article>
+      <article class="card">
+        <div class="ic">💾</div>
+        <h3>Saved networks</h3>
+        <p>The <b>SAVED</b> screen lists the networks this app saved — <b>FORGET</b> removes one when you no longer
+          need it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="screens" class="section">
+    <h2>On your wrist</h2>
+    <div class="watches">
+      <figure>
+        <img class="watch" src="assets/not_connected.png" width="466" height="466" alt="Not connected main screen" loading="lazy" />
+        <figcaption>Not connected</figcaption>
+      </figure>
+      <figure>
+        <img class="watch" src="assets/connected.png" width="466" height="466" alt="Connected and verified screen with Done, Verify and Forget" loading="lazy" />
+        <figcaption>Connected &amp; verified</figcaption>
+      </figure>
+      <figure>
+        <img class="watch" src="assets/saved.png" width="466" height="466" alt="Saved networks screen" loading="lazy" />
+        <figcaption>Saved networks</figcaption>
+      </figure>
+      <figure>
+        <img class="watch" src="assets/hidden.png" width="466" height="466" alt="Hidden network screen" loading="lazy" />
+        <figcaption>Hidden network</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <h2>Install in four steps</h2>
+    <p class="section-lede">You need a computer with <code>adb</code> (Android platform‑tools) and the watch connected
+      by USB cradle or wireless debugging.</p>
+
+    <ol class="steps">
+      <li>
+        <h3>Turn on ADB debugging on the watch</h3>
+        <p>Settings → <b>About watch</b> → tap <b>Build number</b> 7 times. Then Settings → <b>Developer options</b> →
+          enable <b>ADB debugging</b> (and <b>Wireless debugging</b> if you want to install without a cable).</p>
+      </li>
+      <li>
+        <h3>Connect the watch to your computer</h3>
+        <p>Put the watch on its charging cradle and plug it into the computer, or pair wirelessly:</p>
+        <div class="code">
+          <button class="copy" type="button" aria-label="Copy">Copy</button>
+          <pre><code>adb pair &lt;ip&gt;:&lt;pair-port&gt;
+adb connect &lt;ip&gt;:&lt;debug-port&gt;
+adb devices</code></pre>
+        </div>
+      </li>
+      <li>
+        <h3>Install the APK and grant the portal permission</h3>
+        <p>Download <a href="https://github.com/Shreemanarjun/WiFiPortalGuard/releases/latest/download/app-release.apk" rel="noopener">app-release.apk</a>
+          from the latest release, then run:</p>
+        <div class="code">
+          <button class="copy" type="button" aria-label="Copy">Copy</button>
+          <pre><code>adb install -r app-release.apk
+adb shell pm grant dev.shreeman.wifiportalguard android.permission.WRITE_SECURE_SETTINGS
+adb shell am start -n dev.shreeman.wifiportalguard/.MainActivity</code></pre>
+        </div>
+        <p class="hint">No cable? From the repo you can also run <code>./install.sh &lt;serial&gt;</code> — it builds, installs,
+          grants all permissions and opens the app.</p>
+      </li>
+      <li>
+        <h3>Connect to Wi‑Fi</h3>
+        <p>Open <b>WiFi Portal Guard</b> from the watch app list, allow the location / nearby devices / notifications
+          prompts, tap your network, type the password and confirm. The first time Android asks
+          <b>“Allow suggested Wi‑Fi networks?”</b> — tap <b>ALLOW</b>. Wear OS may take up to ~2 minutes to scan and join;
+          turning the screen off and on speeds it up.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <b>Note:</b> the guard permission (<code>WRITE_SECURE_SETTINGS</code>) is protected, so it has to be granted once
+      over ADB. Without it the app still scans and connects — the GUARD chip just shows <code>GUARD OFF</code>.
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Why can’t my watch connect to Wifi Dabba (or other portal Wi‑Fi)?</summary>
+      <p>Wear OS ships with <code>captive_portal_mode=2</code> (AVOID). After joining a network that needs a browser
+        sign‑in, it disconnects and permanently blacklists the network
+        (<code>NETWORK_SELECTION_DISABLED_NO_INTERNET_PERMANENT</code>), so tapping it in Settings does nothing.
+        WiFi Portal Guard switches that setting off and keeps it off, so the network stays usable.</p>
+    </details>
+    <details>
+      <summary>Do I need an app on my phone?</summary>
+      <p>No. The watch app is completely standalone. If a network is behind a sign‑in portal, the app can open the
+        portal page in your paired phone’s browser (“Sign in on phone”) — no companion app required.</p>
+    </details>
+    <details>
+      <summary>Which watches does it support?</summary>
+      <p>Wear OS 3+ (Android 11+). Tested on Wear OS 4 (Android 14) on an OPPO Watch, including the tile and the
+        notification. It is a standalone Wear OS app — it does not run on phones.</p>
+    </details>
+    <details>
+      <summary>Is it free and open source?</summary>
+      <p>Yes — MIT licence. Source, issues and releases live on
+        <a href="https://github.com/Shreemanarjun/WiFiPortalGuard" rel="noopener">GitHub</a>, and the APK is built by
+        GitHub Actions for every release.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div>
+    <b>WiFi Portal Guard</b> · MIT © 2026 Shreeman Arjun Sahu
+  </div>
+  <div class="foot-links">
+    <a href="https://github.com/Shreemanarjun/WiFiPortalGuard" rel="noopener">GitHub</a>
+    <a href="https://github.com/Shreemanarjun/WiFiPortalGuard/releases" rel="noopener">Releases</a>
+    <a href="https://github.com/Shreemanarjun/WiFiPortalGuard/blob/main/README.md" rel="noopener">Docs</a>
+    <a href="https://shreeman.dev" rel="noopener">shreeman.dev</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = old; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
