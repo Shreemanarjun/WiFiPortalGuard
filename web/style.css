@@ -75,7 +75,7 @@ b { color: #fff; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 72px 20px 28px;
+  padding: 28px 20px 24px;
   text-align: center;
   max-width: var(--max);
   margin: 0 auto;
@@ -311,7 +311,7 @@ details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 .foot-links a:hover { color: var(--text); }
 
 @media (max-width: 520px) {
-  .hero { padding-top: 48px; }
+  .hero { padding-top: 18px; }
   .watches figure, .hero-watches figure { width: calc(50% - 14px); max-width: 176px; }
   .steps li { padding-left: 56px; }
 }
