@@ -40,6 +40,17 @@ never retries it — so the watch "cannot connect" to it anymore.
 - **Forget** — removes the app's suggestion for a network.
 - **Standalone** — no phone or cloud required.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/main.png" width="200" alt="Main screen: connected, internet OK, portal guard on" /><br /><sub>Main screen</sub></td>
+    <td align="center"><img src="docs/networks.png" width="200" alt="Scanned network list with signal bars and lock icons" /><br /><sub>Network list</sub></td>
+    <td align="center"><img src="docs/connect.png" width="200" alt="Connect screen with password field" /><br /><sub>Connect</sub></td>
+    <td align="center"><img src="docs/connected.png" width="200" alt="Connected and verified screen" /><br /><sub>Connected &amp; verified</sub></td>
+  </tr>
+</table>
+
 ## Requirements
 
 - Wear OS 3+ (Android 11+). Tested on Wear OS 4 (Android 14), OPPO Watch.
@@ -132,6 +143,7 @@ src/com/wififix/watch/
   PeriodicJobService.java  periodic re-apply (JobScheduler backup)
   SignalView.java        signal bars icon
 res/                     layouts, drawables, strings, colors
+docs/                    app screenshots used in this README
 ```
 
 ## License
